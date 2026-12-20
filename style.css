@@ -1,0 +1,288 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.header {
+    background: #1e293b;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.header h1 {
+    margin-bottom: 8px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    padding: 25px;
+    align-items: start;
+}
+
+.form-section,
+.preview-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+    color: #1e293b;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #2563eb;
+    margin: 20px 0 12px;
+}
+
+label {
+    display: block;
+    margin-top: 13px;
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+}
+
+textarea {
+    height: 90px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 25px 0;
+}
+
+button {
+    padding: 10px 16px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.add-group {
+    display: flex;
+    gap: 10px;
+}
+
+.add-group input {
+    flex: 1;
+}
+
+#skillList {
+    list-style: none;
+    margin-top: 12px;
+}
+
+#skillList li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #eff6ff;
+    padding: 8px 12px;
+    margin-bottom: 7px;
+    border-radius: 5px;
+}
+
+.remove-button {
+    background: #dc2626;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.remove-button:hover {
+    background: #b91c1c;
+}
+
+.add-button {
+    margin-top: 12px;
+    background: #0f766e;
+}
+
+.add-button:hover {
+    background: #115e59;
+}
+
+.entry-card {
+    border: 1px solid #cbd5e1;
+    padding: 15px;
+    border-radius: 7px;
+    margin-bottom: 15px;
+}
+
+.entry-card h4 {
+    margin-bottom: 10px;
+    color: #334155;
+}
+
+.entry-card input,
+.entry-card textarea {
+    margin-bottom: 10px;
+}
+
+.preview-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.preview-heading h2 {
+    margin: 0;
+}
+
+.print-button {
+    background: #0f766e;
+}
+
+.print-button:hover {
+    background: #115e59;
+}
+
+/* Resume Design */
+
+.resume {
+    background: white;
+    border: 1px solid #d1d5db;
+    padding: 35px;
+    min-height: 700px;
+    color: #334155;
+    overflow-wrap: anywhere;
+}
+
+.resume-header {
+    text-align: center;
+    border-bottom: 3px solid #2563eb;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.resume-header h1 {
+    color: #1e293b;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.resume-header h3 {
+    color: #2563eb;
+    margin: 0 0 10px;
+}
+
+.resume-header p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.resume-content h3 {
+    color: #2563eb;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 6px;
+    margin: 20px 0 10px;
+}
+
+.resume-content p {
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.resume-content ul {
+    padding-left: 20px;
+    line-height: 1.8;
+}
+
+.resume-entry {
+    margin-bottom: 15px;
+}
+
+.resume-entry h4 {
+    color: #1e293b;
+    margin-bottom: 5px;
+}
+
+.resume-entry p {
+    margin-bottom: 4px;
+}
+
+@media (max-width: 900px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+    body {
+        background: white;
+    }
+
+    .header,
+    .form-section,
+    .preview-heading {
+        display: none !important;
+    }
+
+    .container {
+        display: block;
+        padding: 0;
+        margin: 0;
+    }
+
+    .preview-section {
+        padding: 0;
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .resume {
+        border: none;
+        padding: 0;
+        min-height: auto;
+        overflow: visible;
+    }
+
+    .resume-entry {
+        break-inside: avoid;
+    }
+}

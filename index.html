@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Resume Generator</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>Employee Resume Generator</h1>
+        <p>Create Your Professional Resume Easily</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Input Section -->
+        <section class="form-section">
+
+            <h2>Enter Your Details</h2>
+
+            <form id="resumeForm">
+
+                <h3>Personal Information</h3>
+
+                <label>Full Name</label>
+                <input type="text" id="name" placeholder="Enter your full name">
+
+                <label>Job Title</label>
+                <input type="text" id="job" placeholder="Example: Web Developer">
+
+                <label>Email Address</label>
+                <input type="email" id="email" placeholder="Enter email address">
+
+                <label>Phone Number</label>
+                <input type="tel" id="phone" placeholder="Enter phone number">
+
+                <label>Address</label>
+                <input type="text" id="address" placeholder="Enter your address">
+
+                <label>Professional Summary</label>
+                <textarea id="summary" placeholder="Write your professional summary"></textarea>
+
+                <hr>
+
+                <h3>Technical Skills</h3>
+
+                <div class="add-group">
+                    <input type="text" id="skillInput" placeholder="Enter a skill">
+                    <button type="button" onclick="addSkill()">Add</button>
+                </div>
+
+                <ul id="skillList"></ul>
+
+                <hr>
+
+                <h3>Work Experience</h3>
+
+                <div id="experienceFields"></div>
+
+                <button type="button" class="add-button" onclick="addExperience()">
+                    + Add Experience
+                </button>
+
+                <hr>
+
+                <h3>Educational Qualifications</h3>
+
+                <div id="educationFields"></div>
+
+                <button type="button" class="add-button" onclick="addEducation()">
+                    + Add Education
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Resume Preview Section -->
+        <section class="preview-section">
+
+            <div class="preview-heading">
+                <h2>Resume Preview</h2>
+                <button class="print-button" onclick="window.print()">
+                    Print / Save PDF
+                </button>
+            </div>
+
+            <div id="resumeOutput" class="resume">
+
+                <div class="resume-header">
+                    <h1 id="previewName">Your Name</h1>
+                    <h3 id="previewJob">Your Job Title</h3>
+                    <p id="previewContact">Email | Phone | Address</p>
+                </div>
+
+                <div class="resume-content">
+
+                    <h3>Professional Summary</h3>
+                    <p id="previewSummary">
+                        Your professional summary will appear here.
+                    </p>
+
+                    <h3>Technical Skills</h3>
+                    <ul id="previewSkills">
+                        <li>Your skills will appear here.</li>
+                    </ul>
+
+                    <h3>Work Experience</h3>
+                    <div id="previewExperience">
+                        <p>Your work experience will appear here.</p>
+                    </div>
+
+                    <h3>Education</h3>
+                    <div id="previewEducation">
+                        <p>Your educational qualifications will appear here.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="./script.js"></script>
+
+</body>
+</html>
