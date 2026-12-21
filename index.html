@@ -9,124 +9,156 @@
 </head>
 <body>
 
-    <header class="header">
-        <h1>Employee Resume Generator</h1>
-        <p>Create Your Professional Resume Easily</p>
+    <header class="navbar">
+        <h2>ResumeBuilder</h2>
+        <button onclick="showHome()">Home</button>
     </header>
 
-    <main class="container">
+    <!-- HOME PAGE -->
+    <section id="homePage" class="page">
+        <div class="hero">
+            <h1>Create Your Professional Resume</h1>
+            <p>Create, save, edit and download your resumes easily.</p>
+            <button class="primary-btn" onclick="createNewResume()">
+                + Create New Resume
+            </button>
+        </div>
 
-        <!-- Input Section -->
-        <section class="form-section">
+        <div class="saved-section">
+            <h2>My Saved Resumes</h2>
+            <div id="resumeList" class="resume-grid"></div>
+            <p id="emptyMessage">No saved resumes yet. Create your first resume!</p>
+        </div>
+    </section>
 
-            <h2>Enter Your Details</h2>
+    <!-- RESUME EDITOR PAGE -->
+    <section id="editorPage" class="page hidden">
 
-            <form id="resumeForm">
+        <div class="editor-header">
+            <h1 id="editorTitle">Create Resume</h1>
+            <button class="secondary-btn" onclick="showHome()">
+                ← Back to Home
+            </button>
+        </div>
 
-                <h3>Personal Information</h3>
+        <div class="editor-layout">
+
+            <!-- FORM -->
+            <div class="form-container">
+
+                <h2>Personal Information</h2>
+
+                <label>Resume Name</label>
+                <input type="text" id="resumeName"
+                    placeholder="Example: My Developer Resume">
 
                 <label>Full Name</label>
-                <input type="text" id="name" placeholder="Enter your full name">
+                <input type="text" id="fullName" placeholder="Enter your name">
 
                 <label>Job Title</label>
-                <input type="text" id="job" placeholder="Example: Web Developer">
+                <input type="text" id="jobTitle"
+                    placeholder="Example: Full Stack Developer">
 
-                <label>Email Address</label>
-                <input type="email" id="email" placeholder="Enter email address">
+                <label>Email</label>
+                <input type="email" id="email"
+                    placeholder="example@gmail.com">
 
                 <label>Phone Number</label>
-                <input type="tel" id="phone" placeholder="Enter phone number">
+                <input type="text" id="phone"
+                    placeholder="Enter phone number">
 
                 <label>Address</label>
-                <input type="text" id="address" placeholder="Enter your address">
+                <input type="text" id="address"
+                    placeholder="City, State">
 
                 <label>Professional Summary</label>
-                <textarea id="summary" placeholder="Write your professional summary"></textarea>
+                <textarea id="summary" rows="4"
+                    placeholder="Write a short professional summary"></textarea>
 
                 <hr>
 
-                <h3>Technical Skills</h3>
+                <h2>Technical Skills</h2>
 
-                <div class="add-group">
-                    <input type="text" id="skillInput" placeholder="Enter a skill">
+                <div class="add-row">
+                    <input type="text" id="skillInput"
+                        placeholder="Enter a skill">
                     <button type="button" onclick="addSkill()">Add</button>
                 </div>
 
-                <ul id="skillList"></ul>
+                <div id="skillList" class="skill-list"></div>
 
                 <hr>
 
-                <h3>Work Experience</h3>
-
-                <div id="experienceFields"></div>
-
-                <button type="button" class="add-button" onclick="addExperience()">
-                    + Add Experience
-                </button>
-
-                <hr>
-
-                <h3>Educational Qualifications</h3>
+                <h2>Education</h2>
 
                 <div id="educationFields"></div>
 
-                <button type="button" class="add-button" onclick="addEducation()">
-                    + Add Education
-                </button>
+                <button type="button" class="add-btn"
+                    onclick="addEducation()">+ Add Education</button>
 
-            </form>
+                <hr>
 
-        </section>
+                <h2>Work Experience / Projects</h2>
 
-        <!-- Resume Preview Section -->
-        <section class="preview-section">
+                <div id="experienceFields"></div>
 
-            <div class="preview-heading">
+                <button type="button" class="add-btn"
+                    onclick="addExperience()">+ Add Experience</button>
+
+                <div class="action-buttons">
+                    <button class="primary-btn" onclick="saveResume()">
+                        Save Resume
+                    </button>
+
+                    <button class="secondary-btn" onclick="showHome()">
+                        Cancel
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- LIVE PREVIEW -->
+            <div class="preview-container">
                 <h2>Resume Preview</h2>
-                <button class="print-button" onclick="window.print()">
-                    Print / Save PDF
+
+                <div id="resumePreview" class="resume-paper">
+
+                    <div class="preview-header">
+                        <h1 id="previewName">Your Name</h1>
+                        <h3 id="previewJob">Your Job Title</h3>
+                        <p id="previewContact">Email | Phone | Address</p>
+                    </div>
+
+                    <div class="preview-section">
+                        <h3>Professional Summary</h3>
+                        <p id="previewSummary">Your summary will appear here.</p>
+                    </div>
+
+                    <div class="preview-section">
+                        <h3>Technical Skills</h3>
+                        <ul id="previewSkills"></ul>
+                    </div>
+
+                    <div class="preview-section">
+                        <h3>Education</h3>
+                        <div id="previewEducation"></div>
+                    </div>
+
+                    <div class="preview-section">
+                        <h3>Work Experience / Projects</h3>
+                        <div id="previewExperience"></div>
+                    </div>
+
+                </div>
+
+                <button class="download-btn" onclick="downloadResume()">
+                    Download / Print PDF
                 </button>
             </div>
 
-            <div id="resumeOutput" class="resume">
-
-                <div class="resume-header">
-                    <h1 id="previewName">Your Name</h1>
-                    <h3 id="previewJob">Your Job Title</h3>
-                    <p id="previewContact">Email | Phone | Address</p>
-                </div>
-
-                <div class="resume-content">
-
-                    <h3>Professional Summary</h3>
-                    <p id="previewSummary">
-                        Your professional summary will appear here.
-                    </p>
-
-                    <h3>Technical Skills</h3>
-                    <ul id="previewSkills">
-                        <li>Your skills will appear here.</li>
-                    </ul>
-
-                    <h3>Work Experience</h3>
-                    <div id="previewExperience">
-                        <p>Your work experience will appear here.</p>
-                    </div>
-
-                    <h3>Education</h3>
-                    <div id="previewEducation">
-                        <p>Your educational qualifications will appear here.</p>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
+        </div>
+    </section>
 
     <script src="./script.js"></script>
-
 </body>
 </html>

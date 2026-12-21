@@ -1,170 +1,359 @@
 
+let resumes = JSON.parse(localStorage.getItem("savedResumes")) || [];
+
+let currentResumeId = null;
 let skills = [];
-let experienceCount = 0;
-let educationCount = 0;
 
-// Personal information live preview
+const homePage = document.getElementById("homePage");
+const editorPage = document.getElementById("editorPage");
 
-const personalFields = [
-    "name", "job", "email", "phone", "address", "summary"
+const fields = [
+    "resumeName",
+    "fullName",
+    "jobTitle",
+    "email",
+    "phone",
+    "address",
+    "summary"
 ];
 
-personalFields.forEach(function(id) {
-    document.getElementById(id).addEventListener("input", updateResume);
-});
+// Show Home Page
+function showHome() {
+    editorPage.classList.add("hidden");
+    homePage.classList.remove("hidden");
+    displayResumes();
+}
 
-// Add Technical Skills
+// Open Editor
+function showEditor() {
+    homePage.classList.add("hidden");
+    editorPage.classList.remove("hidden");
+}
 
+// Create New Resume
+function createNewResume() {
+    currentResumeId = null;
+
+    fields.forEach(id => {
+        document.getElementById(id).value = "";
+    });
+
+    skills = [];
+
+    document.getElementById("educationFields").innerHTML = "";
+    document.getElementById("experienceFields").innerHTML = "";
+
+    document.getElementById("editorTitle").textContent = "Create New Resume";
+
+    addEducation();
+    addExperience();
+
+    updateSkillList();
+    updatePreview();
+    showEditor();
+}
+
+// Add Skill
 function addSkill() {
     const input = document.getElementById("skillInput");
     const skill = input.value.trim();
 
     if (skill === "") {
-        alert("Please enter a skill");
-        return;
-    }
-
-    if (skills.some(s => s.toLowerCase() === skill.toLowerCase())) {
-        alert("This skill is already added");
+        alert("Please enter a skill.");
         return;
     }
 
     skills.push(skill);
+
     input.value = "";
-
-    displaySkills();
-    updateResume();
+    updateSkillList();
+    updatePreview();
 }
 
-function removeSkill(index) {
-    skills.splice(index, 1);
-    displaySkills();
-    updateResume();
-}
-
-function displaySkills() {
+// Display Skills
+function updateSkillList() {
     const list = document.getElementById("skillList");
-    list.replaceChildren();
+    list.innerHTML = "";
 
-    skills.forEach(function(skill, index) {
-        const li = document.createElement("li");
-        const span = document.createElement("span");
-        const button = document.createElement("button");
+    skills.forEach((skill, index) => {
+        const item = document.createElement("span");
+        item.className = "skill-item";
+        item.append(document.createTextNode(skill + " "));
 
-        span.textContent = skill;
-        button.textContent = "Remove";
-        button.className = "remove-button";
-        button.type = "button";
-        button.onclick = function() {
-            removeSkill(index);
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "×";
+        remove.onclick = () => {
+            skills.splice(index, 1);
+            updateSkillList();
+            updatePreview();
         };
 
-        li.append(span, button);
-        list.appendChild(li);
+        item.appendChild(remove);
+        list.appendChild(item);
     });
 }
 
-// Add Work Experience
-
-function addExperience() {
-    experienceCount++;
-
-    const container = document.getElementById("experienceFields");
-
-    const card = document.createElement("div");
-    card.className = "entry-card experience-card";
-
-    card.innerHTML = `
-        <h4>Experience ${experienceCount}</h4>
-
-        <input type="text" class="company"
-        placeholder="Company Name">
-
-        <input type="text" class="role"
-        placeholder="Job Role">
-
-        <input type="text" class="duration"
-        placeholder="Duration (Example: 2024 - 2025)">
-
-        <textarea class="responsibilities"
-        placeholder="Describe your responsibilities"></textarea>
-
-        <button type="button" class="remove-button"
-        onclick="this.parentElement.remove(); updateResume();">
-        Remove Experience
-        </button>
-    `;
-
-    container.appendChild(card);
-    updateResume();
-}
-
-// Add Educational Qualifications
-
-function addEducation() {
-    educationCount++;
-
+// Add Education
+function addEducation(data = {}) {
     const container = document.getElementById("educationFields");
 
-    const card = document.createElement("div");
-    card.className = "entry-card education-card";
+    const box = document.createElement("div");
+    box.className = "entry-box education-entry";
 
-    card.innerHTML = `
-        <h4>Education ${educationCount}</h4>
+    const degree = document.createElement("input");
+    degree.placeholder = "Degree / Course";
+    degree.value = data.degree || "";
 
-        <input type="text" class="degree"
-        placeholder="Degree / Qualification">
+    const college = document.createElement("input");
+    college.placeholder = "College / University";
+    college.value = data.college || "";
 
-        <input type="text" class="college"
-        placeholder="College / University Name">
+    const year = document.createElement("input");
+    year.placeholder = "Year / CGPA";
+    year.value = data.year || "";
 
-        <input type="text" class="year"
-        placeholder="Graduation Year">
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove-btn";
+    remove.textContent = "Remove";
 
-        <input type="text" class="grade"
-        placeholder="Percentage / CGPA">
+    remove.onclick = () => {
+        box.remove();
+        updatePreview();
+    };
 
-        <button type="button" class="remove-button"
-        onclick="this.parentElement.remove(); updateResume();">
-        Remove Education
-        </button>
-    `;
-
-    container.appendChild(card);
-    updateResume();
-}
-
-// Helper function to create resume entries safely
-
-function createEntry(title, details) {
-    const entry = document.createElement("div");
-    entry.className = "resume-entry";
-
-    const heading = document.createElement("h4");
-    heading.textContent = title;
-    entry.appendChild(heading);
-
-    details.forEach(function(detail) {
-        if (detail) {
-            const p = document.createElement("p");
-            p.textContent = detail;
-            entry.appendChild(p);
-        }
+    [degree, college, year].forEach(input => {
+        input.addEventListener("input", updatePreview);
     });
 
-    return entry;
+    box.append(degree, college, year, remove);
+    container.appendChild(box);
+}
+
+// Add Experience
+function addExperience(data = {}) {
+    const container = document.getElementById("experienceFields");
+
+    const box = document.createElement("div");
+    box.className = "entry-box experience-entry";
+
+    const role = document.createElement("input");
+    role.placeholder = "Job Role / Project Title";
+    role.value = data.role || "";
+
+    const company = document.createElement("input");
+    company.placeholder = "Company / Organization";
+    company.value = data.company || "";
+
+    const duration = document.createElement("input");
+    duration.placeholder = "Duration";
+    duration.value = data.duration || "";
+
+    const description = document.createElement("textarea");
+    description.placeholder = "Describe your work or project";
+    description.value = data.description || "";
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove-btn";
+    remove.textContent = "Remove";
+
+    remove.onclick = () => {
+        box.remove();
+        updatePreview();
+    };
+
+    [role, company, duration, description].forEach(input => {
+        input.addEventListener("input", updatePreview);
+    });
+
+    box.append(role, company, duration, description, remove);
+    container.appendChild(box);
+}
+
+// Get Education Data
+function getEducation() {
+    return [...document.querySelectorAll(".education-entry")].map(box => {
+        const inputs = box.querySelectorAll("input");
+
+        return {
+            degree: inputs[0].value,
+            college: inputs[1].value,
+            year: inputs[2].value
+        };
+    });
+}
+
+// Get Experience Data
+function getExperience() {
+    return [...document.querySelectorAll(".experience-entry")].map(box => {
+        const inputs = box.querySelectorAll("input, textarea");
+
+        return {
+            role: inputs[0].value,
+            company: inputs[1].value,
+            duration: inputs[2].value,
+            description: inputs[3].value
+        };
+    });
+}
+
+// Get Resume Data
+function getResumeData() {
+    const data = {};
+
+    fields.forEach(id => {
+        data[id] = document.getElementById(id).value.trim();
+    });
+
+    data.skills = [...skills];
+    data.education = getEducation();
+    data.experience = getExperience();
+
+    return data;
+}
+
+// Save Resume
+function saveResume() {
+    const data = getResumeData();
+
+    if (!data.fullName) {
+        alert("Please enter your full name.");
+        return;
+    }
+
+    if (!data.resumeName) {
+        data.resumeName = data.fullName + " Resume";
+    }
+
+    if (currentResumeId === null) {
+        currentResumeId = Date.now();
+
+        resumes.push({
+            id: currentResumeId,
+            ...data
+        });
+    } else {
+        const index = resumes.findIndex(
+            resume => resume.id === currentResumeId
+        );
+
+        if (index !== -1) {
+            resumes[index] = {
+                id: currentResumeId,
+                ...data
+            };
+        }
+    }
+
+    localStorage.setItem("savedResumes", JSON.stringify(resumes));
+
+    alert("Resume saved successfully!");
+
+    showHome();
+}
+
+// Display Saved Resumes
+function displayResumes() {
+    const list = document.getElementById("resumeList");
+    const emptyMessage = document.getElementById("emptyMessage");
+
+    list.innerHTML = "";
+
+    emptyMessage.style.display =
+        resumes.length === 0 ? "block" : "none";
+
+    resumes.forEach(resume => {
+        const card = document.createElement("div");
+        card.className = "resume-card";
+
+        const title = document.createElement("h3");
+        title.textContent = resume.resumeName || "My Resume";
+
+        const name = document.createElement("p");
+        name.textContent = resume.fullName || "No name";
+
+        const job = document.createElement("p");
+        job.textContent = resume.jobTitle || "No job title";
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        const edit = document.createElement("button");
+        edit.className = "edit-btn";
+        edit.textContent = "Edit";
+        edit.onclick = () => editResume(resume.id);
+
+        const remove = document.createElement("button");
+        remove.className = "delete-btn";
+        remove.textContent = "Delete";
+        remove.onclick = () => deleteResume(resume.id);
+
+        actions.append(edit, remove);
+        card.append(title, name, job, actions);
+        list.appendChild(card);
+    });
+}
+
+// Edit Existing Resume
+function editResume(id) {
+    const resume = resumes.find(item => item.id === id);
+
+    if (!resume) return;
+
+    currentResumeId = id;
+
+    fields.forEach(field => {
+        document.getElementById(field).value = resume[field] || "";
+    });
+
+    skills = [...(resume.skills || [])];
+
+    document.getElementById("educationFields").innerHTML = "";
+    document.getElementById("experienceFields").innerHTML = "";
+
+    (resume.education || []).forEach(item => addEducation(item));
+    (resume.experience || []).forEach(item => addExperience(item));
+
+    if (!resume.education || resume.education.length === 0) {
+        addEducation();
+    }
+
+    if (!resume.experience || resume.experience.length === 0) {
+        addExperience();
+    }
+
+    document.getElementById("editorTitle").textContent = "Edit Resume";
+
+    updateSkillList();
+    updatePreview();
+    showEditor();
+}
+
+// Delete Resume
+function deleteResume(id) {
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this resume?"
+    );
+
+    if (!confirmDelete) return;
+
+    resumes = resumes.filter(resume => resume.id !== id);
+
+    localStorage.setItem("savedResumes", JSON.stringify(resumes));
+
+    displayResumes();
 }
 
 // Update Resume Preview
-
-function updateResume() {
-
-    const name = document.getElementById("name").value.trim();
-    const job = document.getElementById("job").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const phone = document.getElementById("phone").value.trim();
-    const address = document.getElementById("address").value.trim();
-    const summary = document.getElementById("summary").value.trim();
+function updatePreview() {
+    const name = document.getElementById("fullName").value;
+    const job = document.getElementById("jobTitle").value;
+    const email = document.getElementById("email").value;
+    const phone = document.getElementById("phone").value;
+    const address = document.getElementById("address").value;
+    const summary = document.getElementById("summary").value;
 
     document.getElementById("previewName").textContent =
         name || "Your Name";
@@ -172,119 +361,79 @@ function updateResume() {
     document.getElementById("previewJob").textContent =
         job || "Your Job Title";
 
-    const contact = [email, phone, address].filter(Boolean);
-
     document.getElementById("previewContact").textContent =
-        contact.length ? contact.join(" | ") : "Email | Phone | Address";
+        [email, phone, address].filter(Boolean).join(" | ") ||
+        "Email | Phone | Address";
 
     document.getElementById("previewSummary").textContent =
-        summary || "Your professional summary will appear here.";
-
-    // Display Skills
+        summary || "Your summary will appear here.";
 
     const skillPreview = document.getElementById("previewSkills");
-    skillPreview.replaceChildren();
+    skillPreview.innerHTML = "";
 
-    if (skills.length === 0) {
+    skills.forEach(skill => {
         const li = document.createElement("li");
-        li.textContent = "Your skills will appear here.";
+        li.textContent = skill;
         skillPreview.appendChild(li);
-    } else {
-        skills.forEach(function(skill) {
-            const li = document.createElement("li");
-            li.textContent = skill;
-            skillPreview.appendChild(li);
-        });
-    }
-
-    // Display Work Experience
-
-    const experiencePreview =
-        document.getElementById("previewExperience");
-
-    experiencePreview.replaceChildren();
-
-    const experiences =
-        document.querySelectorAll(".experience-card");
-
-    if (experiences.length === 0) {
-        experiencePreview.textContent =
-            "Your work experience will appear here.";
-    }
-
-    experiences.forEach(function(card) {
-
-        const company = card.querySelector(".company").value.trim();
-        const role = card.querySelector(".role").value.trim();
-        const duration = card.querySelector(".duration").value.trim();
-        const responsibilities =
-            card.querySelector(".responsibilities").value.trim();
-
-        if (company || role || duration || responsibilities) {
-            const title = [role, company].filter(Boolean).join(" - ");
-
-            const details = [duration, responsibilities];
-
-            experiencePreview.appendChild(
-                createEntry(title || "Work Experience", details)
-            );
-        }
     });
 
-    // Display Education
+    const educationPreview = document.getElementById("previewEducation");
+    educationPreview.innerHTML = "";
 
-    const educationPreview =
-        document.getElementById("previewEducation");
+    getEducation().forEach(item => {
+        if (!item.degree && !item.college && !item.year) return;
 
-    educationPreview.replaceChildren();
+        const div = document.createElement("div");
+        div.className = "preview-entry";
 
-    const educations =
-        document.querySelectorAll(".education-card");
+        const heading = document.createElement("h4");
+        heading.textContent = item.degree;
 
-    if (educations.length === 0) {
-        educationPreview.textContent =
-            "Your educational qualifications will appear here.";
-    }
+        const college = document.createElement("p");
+        college.textContent = item.college;
 
-    educations.forEach(function(card) {
+        const year = document.createElement("p");
+        year.textContent = item.year;
 
-        const degree = card.querySelector(".degree").value.trim();
-        const college = card.querySelector(".college").value.trim();
-        const year = card.querySelector(".year").value.trim();
-        const grade = card.querySelector(".grade").value.trim();
+        div.append(heading, college, year);
+        educationPreview.appendChild(div);
+    });
 
-        if (degree || college || year || grade) {
-            const title = degree || "Educational Qualification";
+    const experiencePreview = document.getElementById("previewExperience");
+    experiencePreview.innerHTML = "";
 
-            const details = [
-                college,
-                year ? "Graduation: " + year : "",
-                grade ? "Percentage / CGPA: " + grade : ""
-            ];
+    getExperience().forEach(item => {
+        if (!item.role && !item.company && !item.description) return;
 
-            educationPreview.appendChild(
-                createEntry(title, details)
-            );
-        }
+        const div = document.createElement("div");
+        div.className = "preview-entry";
+
+        const heading = document.createElement("h4");
+        heading.textContent = item.role;
+
+        const company = document.createElement("p");
+        company.textContent = item.company;
+
+        const duration = document.createElement("p");
+        duration.textContent = item.duration;
+
+        const description = document.createElement("p");
+        description.textContent = item.description;
+
+        div.append(heading, company, duration, description);
+        experiencePreview.appendChild(div);
     });
 }
 
-// Update preview when experience or education is edited
-
-document.addEventListener("input", function(event) {
-    if (
-        event.target.closest(".experience-card") ||
-        event.target.closest(".education-card")
-    ) {
-        updateResume();
-    }
+// Update Preview When Personal Details Change
+fields.forEach(id => {
+    document.getElementById(id).addEventListener("input", updatePreview);
 });
 
-// Add one empty entry for each section when the website opens
+// Download / Print PDF
+function downloadResume() {
+    window.print();
+}
 
-addExperience();
-addEducation();
-
-updateResume();
-
-console.log("Employee Resume Generator Loaded Successfully");
+// Open Home Page Initially
+showHome();

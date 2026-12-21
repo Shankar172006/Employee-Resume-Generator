@@ -3,286 +3,364 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
+    background: #f3f5f9;
+    color: #222;
 }
 
-.header {
-    background: #1e293b;
+.navbar {
+    background: #172554;
     color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar button {
+    padding: 9px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.page {
+    padding: 35px 7%;
+}
+
+.hidden {
+    display: none;
+}
+
+.hero {
+    background: #dbeafe;
+    padding: 55px 25px;
     text-align: center;
-    padding: 25px;
+    border-radius: 12px;
 }
 
-.header h1 {
-    margin-bottom: 8px;
+.hero h1 {
+    color: #172554;
+    margin-bottom: 15px;
 }
 
-.container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
-    padding: 25px;
-    align-items: start;
+.hero p {
+    margin-bottom: 25px;
+    color: #444;
 }
 
-.form-section,
-.preview-section {
-    background: white;
-    padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    padding: 11px 17px;
+    font-size: 14px;
 }
 
-h2 {
-    color: #1e293b;
+.primary-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.secondary-btn {
+    background: #64748b;
+    color: white;
+}
+
+.add-btn {
+    background: #0f766e;
+    color: white;
+    margin-top: 10px;
+}
+
+.download-btn {
+    width: 100%;
+    background: #15803d;
+    color: white;
+    margin-top: 20px;
+}
+
+.saved-section {
+    margin-top: 40px;
+}
+
+.saved-section h2 {
     margin-bottom: 20px;
 }
 
-h3 {
-    color: #2563eb;
-    margin: 20px 0 12px;
+.resume-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
 }
 
-label {
+.resume-card {
+    background: white;
+    padding: 22px;
+    border-radius: 9px;
+    box-shadow: 0 2px 10px #00000012;
+}
+
+.resume-card h3 {
+    margin-bottom: 10px;
+    color: #172554;
+}
+
+.resume-card p {
+    color: #666;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.card-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.edit-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.delete-btn {
+    background: #dc2626;
+    color: white;
+}
+
+#emptyMessage {
+    color: #777;
+    margin-top: 15px;
+}
+
+.editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.editor-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.form-container,
+.preview-container {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #00000010;
+}
+
+.form-container h2,
+.preview-container h2 {
+    margin-bottom: 18px;
+    color: #172554;
+}
+
+.form-container label {
     display: block;
-    margin-top: 13px;
-    margin-bottom: 6px;
+    margin: 14px 0 7px;
     font-weight: bold;
     font-size: 14px;
 }
 
-input,
-textarea {
+.form-container input,
+.form-container textarea {
     width: 100%;
     padding: 11px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #ccc;
     border-radius: 5px;
     font-size: 14px;
-    font-family: Arial, sans-serif;
 }
 
-textarea {
-    height: 90px;
+.form-container textarea {
     resize: vertical;
 }
 
-input:focus,
-textarea:focus {
-    outline: none;
-    border-color: #2563eb;
-}
-
-hr {
-    border: none;
-    border-top: 1px solid #e2e8f0;
+.form-container hr {
+    border: 0;
+    border-top: 1px solid #ddd;
     margin: 25px 0;
 }
 
-button {
-    padding: 10px 16px;
+.add-row {
+    display: flex;
+    gap: 10px;
+}
+
+.add-row button {
     background: #2563eb;
     color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 14px;
 }
 
-button:hover {
-    background: #1d4ed8;
-}
-
-.add-group {
+.skill-list {
     display: flex;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
 }
 
-.add-group input {
-    flex: 1;
-}
-
-#skillList {
-    list-style: none;
-    margin-top: 12px;
-}
-
-#skillList li {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #eff6ff;
-    padding: 8px 12px;
-    margin-bottom: 7px;
+.skill-item {
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 7px 10px;
     border-radius: 5px;
+    font-size: 13px;
 }
 
-.remove-button {
-    background: #dc2626;
-    padding: 5px 10px;
-    font-size: 12px;
+.skill-item button {
+    background: transparent;
+    color: #dc2626;
+    padding: 0 3px;
 }
 
-.remove-button:hover {
-    background: #b91c1c;
-}
-
-.add-button {
-    margin-top: 12px;
-    background: #0f766e;
-}
-
-.add-button:hover {
-    background: #115e59;
-}
-
-.entry-card {
-    border: 1px solid #cbd5e1;
+.entry-box {
+    background: #f8fafc;
+    border: 1px solid #ddd;
     padding: 15px;
+    margin-bottom: 15px;
     border-radius: 7px;
-    margin-bottom: 15px;
 }
 
-.entry-card h4 {
-    margin-bottom: 10px;
-    color: #334155;
-}
-
-.entry-card input,
-.entry-card textarea {
+.entry-box input {
     margin-bottom: 10px;
 }
 
-.preview-heading {
+.remove-btn {
+    background: #dc2626;
+    color: white;
+    padding: 8px 12px;
+}
+
+.action-buttons {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 15px;
+    gap: 12px;
+    margin-top: 25px;
 }
 
-.preview-heading h2 {
-    margin: 0;
-}
-
-.print-button {
-    background: #0f766e;
-}
-
-.print-button:hover {
-    background: #115e59;
-}
-
-/* Resume Design */
-
-.resume {
+.resume-paper {
     background: white;
-    border: 1px solid #d1d5db;
-    padding: 35px;
-    min-height: 700px;
-    color: #334155;
+    color: #222;
+    padding: 30px;
+    border: 1px solid #ddd;
+    min-height: 600px;
+    line-height: 1.6;
     overflow-wrap: anywhere;
 }
 
-.resume-header {
+.preview-header {
     text-align: center;
-    border-bottom: 3px solid #2563eb;
-    padding-bottom: 20px;
+    border-bottom: 2px solid #172554;
+    padding-bottom: 15px;
     margin-bottom: 20px;
 }
 
-.resume-header h1 {
-    color: #1e293b;
-    font-size: 28px;
+.preview-header h1 {
+    color: #172554;
+    font-size: 26px;
+}
+
+.preview-header h3 {
+    color: #2563eb;
+    margin: 5px 0;
+}
+
+.preview-header p {
+    font-size: 12px;
+    color: #555;
+}
+
+.preview-section {
+    margin-bottom: 20px;
+}
+
+.preview-section h3 {
+    color: #172554;
+    border-bottom: 1px solid #ccc;
     margin-bottom: 8px;
+    padding-bottom: 5px;
 }
 
-.resume-header h3 {
-    color: #2563eb;
-    margin: 0 0 10px;
+.preview-section ul {
+    padding-left: 22px;
 }
 
-.resume-header p {
-    font-size: 13px;
-    color: #64748b;
+.preview-entry {
+    margin-bottom: 12px;
 }
 
-.resume-content h3 {
-    color: #2563eb;
-    border-bottom: 1px solid #cbd5e1;
-    padding-bottom: 6px;
-    margin: 20px 0 10px;
+.preview-entry h4 {
+    color: #333;
 }
 
-.resume-content p {
-    line-height: 1.6;
-    font-size: 14px;
-}
-
-.resume-content ul {
-    padding-left: 20px;
-    line-height: 1.8;
-}
-
-.resume-entry {
-    margin-bottom: 15px;
-}
-
-.resume-entry h4 {
-    color: #1e293b;
-    margin-bottom: 5px;
-}
-
-.resume-entry p {
-    margin-bottom: 4px;
-}
-
-@media (max-width: 900px) {
-    .container {
+@media (max-width: 850px) {
+    .editor-layout {
         grid-template-columns: 1fr;
     }
 }
 
-@media print {
-    @page {
-        size: A4;
-        margin: 15mm;
+@media (max-width: 550px) {
+    .page {
+        padding: 20px 4%;
     }
 
+    .editor-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .resume-paper {
+        padding: 18px;
+    }
+}
+
+@media print {
     body {
         background: white;
     }
 
-    .header,
-    .form-section,
-    .preview-heading {
+    .navbar,
+    .editor-header,
+    .form-container,
+    .preview-container > h2,
+    .download-btn {
         display: none !important;
     }
 
-    .container {
-        display: block;
+    .page {
+        display: block !important;
         padding: 0;
-        margin: 0;
     }
 
-    .preview-section {
+    .editor-layout {
+        display: block;
+    }
+
+    .preview-container {
         padding: 0;
         box-shadow: none;
-        border-radius: 0;
     }
 
-    .resume {
+    .resume-paper {
         border: none;
-        padding: 0;
+        padding: 15px;
         min-height: auto;
-        overflow: visible;
     }
 
-    .resume-entry {
-        break-inside: avoid;
+    @page {
+        size: A4;
+        margin: 15mm;
     }
 }
