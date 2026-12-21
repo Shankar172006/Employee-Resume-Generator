@@ -17,21 +17,29 @@ const fields = [
     "summary"
 ];
 
-// Show Home Page
+// SAVE DATA TO LOCAL STORAGE
+function storeResumes() {
+    localStorage.setItem("savedResumes", JSON.stringify(resumes));
+}
+
+// SHOW DASHBOARD
 function showHome() {
     editorPage.classList.add("hidden");
     homePage.classList.remove("hidden");
+
     displayResumes();
 }
 
-// Open Editor
-function showEditor() {
-    homePage.classList.add("hidden");
-    editorPage.classList.remove("hidden");
+// SHOW SAVED RESUMES
+function showSavedResumes() {
+    document.getElementById("savedSection").scrollIntoView({
+        behavior: "smooth"
+    });
 }
 
-// Create New Resume
+// CREATE NEW RESUME
 function createNewResume() {
+
     currentResumeId = null;
 
     fields.forEach(id => {
@@ -43,22 +51,28 @@ function createNewResume() {
     document.getElementById("educationFields").innerHTML = "";
     document.getElementById("experienceFields").innerHTML = "";
 
-    document.getElementById("editorTitle").textContent = "Create New Resume";
+    document.getElementById("editorTitle").textContent =
+        "Create New Resume";
 
     addEducation();
     addExperience();
 
     updateSkillList();
     updatePreview();
-    showEditor();
+
+    homePage.classList.add("hidden");
+    editorPage.classList.remove("hidden");
+
+    window.scrollTo(0, 0);
 }
 
-// Add Skill
+// ADD SKILL
 function addSkill() {
+
     const input = document.getElementById("skillInput");
     const skill = input.value.trim();
 
-    if (skill === "") {
+    if (!skill) {
         alert("Please enter a skill.");
         return;
     }
@@ -66,23 +80,28 @@ function addSkill() {
     skills.push(skill);
 
     input.value = "";
+
     updateSkillList();
     updatePreview();
 }
 
-// Display Skills
+// DISPLAY SKILLS
 function updateSkillList() {
+
     const list = document.getElementById("skillList");
     list.innerHTML = "";
 
     skills.forEach((skill, index) => {
+
         const item = document.createElement("span");
         item.className = "skill-item";
-        item.append(document.createTextNode(skill + " "));
+
+        item.appendChild(document.createTextNode(skill + " "));
 
         const remove = document.createElement("button");
         remove.type = "button";
         remove.textContent = "×";
+
         remove.onclick = () => {
             skills.splice(index, 1);
             updateSkillList();
@@ -94,8 +113,9 @@ function updateSkillList() {
     });
 }
 
-// Add Education
+// ADD EDUCATION
 function addEducation(data = {}) {
+
     const container = document.getElementById("educationFields");
 
     const box = document.createElement("div");
@@ -128,11 +148,13 @@ function addEducation(data = {}) {
     });
 
     box.append(degree, college, year, remove);
+
     container.appendChild(box);
 }
 
-// Add Experience
+// ADD EXPERIENCE
 function addExperience(data = {}) {
+
     const container = document.getElementById("experienceFields");
 
     const box = document.createElement("div");
@@ -169,38 +191,44 @@ function addExperience(data = {}) {
     });
 
     box.append(role, company, duration, description, remove);
+
     container.appendChild(box);
 }
 
-// Get Education Data
+// GET EDUCATION DATA
 function getEducation() {
+
     return [...document.querySelectorAll(".education-entry")].map(box => {
+
         const inputs = box.querySelectorAll("input");
 
         return {
-            degree: inputs[0].value,
-            college: inputs[1].value,
-            year: inputs[2].value
+            degree: inputs[0].value.trim(),
+            college: inputs[1].value.trim(),
+            year: inputs[2].value.trim()
         };
     });
 }
 
-// Get Experience Data
+// GET EXPERIENCE DATA
 function getExperience() {
+
     return [...document.querySelectorAll(".experience-entry")].map(box => {
+
         const inputs = box.querySelectorAll("input, textarea");
 
         return {
-            role: inputs[0].value,
-            company: inputs[1].value,
-            duration: inputs[2].value,
-            description: inputs[3].value
+            role: inputs[0].value.trim(),
+            company: inputs[1].value.trim(),
+            duration: inputs[2].value.trim(),
+            description: inputs[3].value.trim()
         };
     });
 }
 
-// Get Resume Data
+// GET COMPLETE RESUME DATA
 function getResumeData() {
+
     const data = {};
 
     fields.forEach(id => {
@@ -214,8 +242,9 @@ function getResumeData() {
     return data;
 }
 
-// Save Resume
+// SAVE RESUME
 function saveResume() {
+
     const data = getResumeData();
 
     if (!data.fullName) {
@@ -227,44 +256,67 @@ function saveResume() {
         data.resumeName = data.fullName + " Resume";
     }
 
+    const now = Date.now();
+
     if (currentResumeId === null) {
-        currentResumeId = Date.now();
+
+        currentResumeId = now;
 
         resumes.push({
             id: currentResumeId,
-            ...data
+            ...data,
+            createdAt: now,
+            updatedAt: now
         });
+
     } else {
+
         const index = resumes.findIndex(
             resume => resume.id === currentResumeId
         );
 
         if (index !== -1) {
+
             resumes[index] = {
-                id: currentResumeId,
-                ...data
+                ...resumes[index],
+                ...data,
+                updatedAt: now
             };
         }
     }
 
-    localStorage.setItem("savedResumes", JSON.stringify(resumes));
+    storeResumes();
 
     alert("Resume saved successfully!");
 
     showHome();
 }
 
-// Display Saved Resumes
+// DISPLAY SAVED RESUMES
 function displayResumes() {
+
     const list = document.getElementById("resumeList");
     const emptyMessage = document.getElementById("emptyMessage");
 
     list.innerHTML = "";
 
+    document.getElementById("totalResumes").textContent =
+        resumes.length;
+
+    const sevenDaysAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
+
+    const recentCount = resumes.filter(resume =>
+        resume.updatedAt && resume.updatedAt >= sevenDaysAgo
+    ).length;
+
+    document.getElementById("recentResumes").textContent =
+        recentCount;
+
     emptyMessage.style.display =
         resumes.length === 0 ? "block" : "none";
 
     resumes.forEach(resume => {
+
         const card = document.createElement("div");
         card.className = "resume-card";
 
@@ -272,13 +324,18 @@ function displayResumes() {
         title.textContent = resume.resumeName || "My Resume";
 
         const name = document.createElement("p");
-        name.textContent = resume.fullName || "No name";
+        name.textContent = "Name: " + (resume.fullName || "Not provided");
 
         const job = document.createElement("p");
-        job.textContent = resume.jobTitle || "No job title";
+        job.textContent = "Role: " + (resume.jobTitle || "Not provided");
 
         const actions = document.createElement("div");
         actions.className = "card-actions";
+
+        const view = document.createElement("button");
+        view.className = "view-btn";
+        view.textContent = "View";
+        view.onclick = () => viewResume(resume.id);
 
         const edit = document.createElement("button");
         edit.className = "edit-btn";
@@ -290,19 +347,18 @@ function displayResumes() {
         remove.textContent = "Delete";
         remove.onclick = () => deleteResume(resume.id);
 
-        actions.append(edit, remove);
+        actions.append(view, edit, remove);
+
         card.append(title, name, job, actions);
+
         list.appendChild(card);
     });
 }
 
-// Edit Existing Resume
-function editResume(id) {
-    const resume = resumes.find(item => item.id === id);
+// LOAD RESUME INTO EDITOR
+function loadResume(resume) {
 
-    if (!resume) return;
-
-    currentResumeId = id;
+    currentResumeId = resume.id;
 
     fields.forEach(field => {
         document.getElementById(field).value = resume[field] || "";
@@ -324,15 +380,49 @@ function editResume(id) {
         addExperience();
     }
 
-    document.getElementById("editorTitle").textContent = "Edit Resume";
-
     updateSkillList();
     updatePreview();
-    showEditor();
 }
 
-// Delete Resume
+// EDIT RESUME
+function editResume(id) {
+
+    const resume = resumes.find(item => item.id === id);
+
+    if (!resume) return;
+
+    loadResume(resume);
+
+    document.getElementById("editorTitle").textContent =
+        "Edit Resume";
+
+    homePage.classList.add("hidden");
+    editorPage.classList.remove("hidden");
+
+    window.scrollTo(0, 0);
+}
+
+// VIEW RESUME
+function viewResume(id) {
+
+    const resume = resumes.find(item => item.id === id);
+
+    if (!resume) return;
+
+    loadResume(resume);
+
+    document.getElementById("editorTitle").textContent =
+        "Resume Preview";
+
+    homePage.classList.add("hidden");
+    editorPage.classList.remove("hidden");
+
+    window.scrollTo(0, 0);
+}
+
+// DELETE RESUME
 function deleteResume(id) {
+
     const confirmDelete = confirm(
         "Are you sure you want to delete this resume?"
     );
@@ -341,13 +431,14 @@ function deleteResume(id) {
 
     resumes = resumes.filter(resume => resume.id !== id);
 
-    localStorage.setItem("savedResumes", JSON.stringify(resumes));
+    storeResumes();
 
     displayResumes();
 }
 
-// Update Resume Preview
+// UPDATE LIVE PREVIEW
 function updatePreview() {
+
     const name = document.getElementById("fullName").value;
     const job = document.getElementById("jobTitle").value;
     const email = document.getElementById("email").value;
@@ -368,19 +459,26 @@ function updatePreview() {
     document.getElementById("previewSummary").textContent =
         summary || "Your summary will appear here.";
 
+    // SKILLS
     const skillPreview = document.getElementById("previewSkills");
     skillPreview.innerHTML = "";
 
     skills.forEach(skill => {
+
         const li = document.createElement("li");
         li.textContent = skill;
+
         skillPreview.appendChild(li);
     });
 
-    const educationPreview = document.getElementById("previewEducation");
+    // EDUCATION
+    const educationPreview =
+        document.getElementById("previewEducation");
+
     educationPreview.innerHTML = "";
 
     getEducation().forEach(item => {
+
         if (!item.degree && !item.college && !item.year) return;
 
         const div = document.createElement("div");
@@ -396,13 +494,18 @@ function updatePreview() {
         year.textContent = item.year;
 
         div.append(heading, college, year);
+
         educationPreview.appendChild(div);
     });
 
-    const experiencePreview = document.getElementById("previewExperience");
+    // EXPERIENCE
+    const experiencePreview =
+        document.getElementById("previewExperience");
+
     experiencePreview.innerHTML = "";
 
     getExperience().forEach(item => {
+
         if (!item.role && !item.company && !item.description) return;
 
         const div = document.createElement("div");
@@ -421,19 +524,24 @@ function updatePreview() {
         description.textContent = item.description;
 
         div.append(heading, company, duration, description);
+
         experiencePreview.appendChild(div);
     });
 }
 
-// Update Preview When Personal Details Change
+// LIVE PREVIEW EVENT LISTENERS
 fields.forEach(id => {
-    document.getElementById(id).addEventListener("input", updatePreview);
+
+    document.getElementById(id).addEventListener(
+        "input",
+        updatePreview
+    );
 });
 
-// Download / Print PDF
+// DOWNLOAD PDF
 function downloadResume() {
     window.print();
 }
 
-// Open Home Page Initially
+// INITIALIZE DASHBOARD
 showHome();

@@ -4,46 +4,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Employee Resume Generator</title>
+    <title>ResumeBuilder - Employee Resume Generator</title>
     <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
+    <!-- TOP NAVIGATION -->
     <header class="navbar">
         <h2>ResumeBuilder</h2>
-        <button onclick="showHome()">Home</button>
+        <span>Employee Resume Generator</span>
     </header>
 
-    <!-- HOME PAGE -->
-    <section id="homePage" class="page">
-        <div class="hero">
-            <h1>Create Your Professional Resume</h1>
-            <p>Create, save, edit and download your resumes easily.</p>
-            <button class="primary-btn" onclick="createNewResume()">
-                + Create New Resume
-            </button>
-        </div>
+    <!-- DASHBOARD -->
+    <section id="homePage" class="dashboard-page">
 
-        <div class="saved-section">
-            <h2>My Saved Resumes</h2>
-            <div id="resumeList" class="resume-grid"></div>
-            <p id="emptyMessage">No saved resumes yet. Create your first resume!</p>
-        </div>
+        <aside class="sidebar">
+            <h2>ResumeBuilder</h2>
+
+            <nav>
+                <button class="nav-active" onclick="showHome()">
+                    🏠 Dashboard
+                </button>
+
+                <button onclick="createNewResume()">
+                    ➕ Create Resume
+                </button>
+
+                <button onclick="showSavedResumes()">
+                    📄 My Resumes
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Resume Management</p>
+                <small>Version 2.0</small>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+
+            <div class="dashboard-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome! Manage your professional resumes.</p>
+                </div>
+
+                <button class="primary-btn" onclick="createNewResume()">
+                    + Create New Resume
+                </button>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <div class="stat-icon">📄</div>
+                    <h3>Total Resumes</h3>
+                    <h1 id="totalResumes">0</h1>
+                    <p>Saved resumes</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✏️</div>
+                    <h3>Recently Updated</h3>
+                    <h1 id="recentResumes">0</h1>
+                    <p>Updated in last 7 days</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🚀</div>
+                    <h3>Get Started</h3>
+                    <h1>New</h1>
+                    <p>Create your next resume</p>
+                </div>
+
+            </div>
+
+            <!-- QUICK ACTION -->
+            <div class="quick-action">
+                <div>
+                    <h2>Build Your Professional Resume</h2>
+                    <p>Create and manage your resume in one place.</p>
+                </div>
+
+                <button class="primary-btn" onclick="createNewResume()">
+                    Start Creating
+                </button>
+            </div>
+
+            <!-- SAVED RESUMES -->
+            <div class="saved-section" id="savedSection">
+
+                <div class="section-heading">
+                    <h2>My Saved Resumes</h2>
+                    <button class="secondary-btn" onclick="createNewResume()">
+                        + Add Resume
+                    </button>
+                </div>
+
+                <div id="resumeList" class="resume-grid"></div>
+
+                <p id="emptyMessage">
+                    No saved resumes yet. Create your first resume!
+                </p>
+
+            </div>
+
+        </main>
     </section>
 
-    <!-- RESUME EDITOR PAGE -->
-    <section id="editorPage" class="page hidden">
+    <!-- RESUME EDITOR -->
+    <section id="editorPage" class="editor-page hidden">
 
         <div class="editor-header">
-            <h1 id="editorTitle">Create Resume</h1>
+            <div>
+                <h1 id="editorTitle">Create New Resume</h1>
+                <p>Enter your details to build your professional resume.</p>
+            </div>
+
             <button class="secondary-btn" onclick="showHome()">
-                ← Back to Home
+                ← Back to Dashboard
             </button>
         </div>
 
         <div class="editor-layout">
 
-            <!-- FORM -->
+            <!-- RESUME FORM -->
             <div class="form-container">
 
                 <h2>Personal Information</h2>
@@ -53,7 +139,8 @@
                     placeholder="Example: My Developer Resume">
 
                 <label>Full Name</label>
-                <input type="text" id="fullName" placeholder="Enter your name">
+                <input type="text" id="fullName"
+                    placeholder="Enter your full name">
 
                 <label>Job Title</label>
                 <input type="text" id="jobTitle"
@@ -73,7 +160,7 @@
 
                 <label>Professional Summary</label>
                 <textarea id="summary" rows="4"
-                    placeholder="Write a short professional summary"></textarea>
+                    placeholder="Write your professional summary"></textarea>
 
                 <hr>
 
@@ -82,7 +169,10 @@
                 <div class="add-row">
                     <input type="text" id="skillInput"
                         placeholder="Enter a skill">
-                    <button type="button" onclick="addSkill()">Add</button>
+
+                    <button type="button" onclick="addSkill()">
+                        Add
+                    </button>
                 </div>
 
                 <div id="skillList" class="skill-list"></div>
@@ -94,7 +184,9 @@
                 <div id="educationFields"></div>
 
                 <button type="button" class="add-btn"
-                    onclick="addEducation()">+ Add Education</button>
+                    onclick="addEducation()">
+                    + Add Education
+                </button>
 
                 <hr>
 
@@ -103,7 +195,9 @@
                 <div id="experienceFields"></div>
 
                 <button type="button" class="add-btn"
-                    onclick="addExperience()">+ Add Experience</button>
+                    onclick="addExperience()">
+                    + Add Experience
+                </button>
 
                 <div class="action-buttons">
                     <button class="primary-btn" onclick="saveResume()">
@@ -117,9 +211,10 @@
 
             </div>
 
-            <!-- LIVE PREVIEW -->
+            <!-- LIVE RESUME PREVIEW -->
             <div class="preview-container">
-                <h2>Resume Preview</h2>
+
+                <h2>Live Resume Preview</h2>
 
                 <div id="resumePreview" class="resume-paper">
 
@@ -131,7 +226,9 @@
 
                     <div class="preview-section">
                         <h3>Professional Summary</h3>
-                        <p id="previewSummary">Your summary will appear here.</p>
+                        <p id="previewSummary">
+                            Your summary will appear here.
+                        </p>
                     </div>
 
                     <div class="preview-section">
@@ -152,13 +249,15 @@
                 </div>
 
                 <button class="download-btn" onclick="downloadResume()">
-                    Download / Print PDF
+                    Download / Save as PDF
                 </button>
+
             </div>
 
         </div>
     </section>
 
     <script src="./script.js"></script>
+
 </body>
 </html>
